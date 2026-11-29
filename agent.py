@@ -76,8 +76,9 @@ def main() -> None:
     question = " ".join(sys.argv[1:]) or "磁盘为什么满了？"
     model = ChatDeepSeek(
         model="deepseek-flash",
-        # DeepSeek 默认开启思考模式，带工具时要求把每轮的 reasoning_content 原样传回，
-        # 而 langchain-deepseek 1.2.1 不会回传，按官方文档后续请求会报 400，所以这里关掉。
+        # DeepSeek 默认开启思考模式，官方文档要求带工具时把每轮的 reasoning_content 原样传回，
+        # 否则报 400；而 langchain-deepseek 1.2.1 不会回传。2026-11 实测不回传也没报错，
+        # 但这个行为没有保证，所以这里关掉。
         extra_body={"thinking": {"type": "disabled"}},
     ).bind_tools(list(TOOLS.values()))
     print(run(question, model))
