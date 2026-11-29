@@ -2,7 +2,29 @@
 
 「手搓 Agent」系列图文的配套代码：从 100 行代码开始，一步步手写出一个能排查线上故障的 AIOps agent。
 
-代码只依赖 OpenAI 兼容接口，可以换成任意兼容的模型。
+代码用 Python 写，模型用 DeepSeek。LangChain 只用来包装模型接口、生成工具定义和提供消息类型，agent 的循环是手写的。
+
+## 运行
+
+需要 macOS 或 Linux（Windows 请用 WSL）、Python 3.11 及以上（用 `python3 --version` 确认，macOS 自带的 3.9 装不上依赖），和一个 [DeepSeek API key](https://platform.deepseek.com/api_keys)。
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+export DEEPSEEK_API_KEY=sk-...
+```
+
+先造一个现场：往 `/tmp/ep01` 里写一个 300MB 的日志，再让 agent 去查。
+
+```bash
+mkdir -p /tmp/ep01/logs
+yes "2026-11-29 18:00:01 ERROR payment-gateway timeout, retrying" | head -c 300000000 > /tmp/ep01/logs/app.log
+python agent.py "/tmp/ep01 占了很多磁盘，帮我查查原因"
+```
+
+看完用 `rm -r /tmp/ep01` 删掉。也可以直接问你自己机器上的问题，比如 `python agent.py "磁盘为什么满了？"`；不过每条命令 30 秒超时，在大磁盘上对整个目录树跑 `du` 多半查不完。
+
+agent 会在你的机器上执行命令。目前它只能跑 `agent.py` 里 `READ_ONLY` 列出的几个只读命令，不会写入或删除文件。但读什么由模型决定：你的账号能读到的文件、进程列表，以及 `ps` 可能带出的环境变量，都会随命令输出原样发给 DeepSeek 的接口。这一期还没有沙箱（第 3 期才加），介意的话请在虚拟机或容器里运行。
 
 ## 怎么对照着读
 
@@ -26,4 +48,4 @@ git checkout ep01
 
 ## 当前状态
 
-仓库刚初始化，还没有任何一期的代码和 tag。
+目前写到第 1 期。还没发布的期数没有对应的 tag。
