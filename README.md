@@ -1,6 +1,6 @@
 # agent-from-scratch
 
-「手搓 Agent」系列图文的配套代码：从 100 行代码开始，一步步手写出一个能排查线上故障的 AIOps agent。
+「手搓 Agent」系列图文的配套代码，文章发布在微信公众号「影浪涯聊 IT」。这个系列从 100 行代码开始，一步步手写出一个能排查线上故障的 AIOps agent。
 
 代码用 Python 写，模型用 DeepSeek。LangChain 只用来包装模型接口、生成工具定义和提供消息类型，agent 的循环是手写的。
 
@@ -9,6 +9,8 @@
 需要 macOS 或 Linux（Windows 请用 WSL）、Python 3.11 及以上（用 `python3 --version` 确认，macOS 自带的 3.9 装不上依赖），和一个 [DeepSeek API key](https://platform.deepseek.com/api_keys)。
 
 ```bash
+git clone https://github.com/javaecrainbow/agent-from-scratch.git
+cd agent-from-scratch
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 export DEEPSEEK_API_KEY=sk-...
@@ -49,3 +51,11 @@ git checkout ep01
 ## 当前状态
 
 目前写到第 1 期。还没发布的期数没有对应的 tag。
+
+## 反馈
+
+代码或文章里有问题，欢迎提 issue。每个 tag 对应那一期文章发布时的代码，打上之后不再改动，修正会进到后面的提交里。
+
+## 许可
+
+[MIT](LICENSE)
